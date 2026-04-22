@@ -1,0 +1,1091 @@
+\documentclass[11pt, letterpaper]{article}
+
+% ─── Packages ───────────────────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage[T1]{fontenc}
+
+
+% ─── Colors ─────────────────────────────────────────────────────────────────
+\definecolor{rpired}{RGB}{209, 0, 28}
+\definecolor{darkblue}{RGB}{10, 40, 90}
+\definecolor{biogreen}{RGB}{30, 120, 60}
+\definecolor{lavender}{RGB}{100, 80, 160}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{warnorange}{RGB}{200, 90, 0}
+
+% ─── Hyperref ────────────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=rpired,
+    citecolor=biogreen
+}
+
+% ─── Section formatting ──────────────────────────────────────────────────────
+\titleformat{\section}{\Large\bfseries\color{rpired}}{}{0em}{\thesection\quad}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{darkblue}}{}{0em}{\thesubsection\quad}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{biogreen}}{}{0em}{\thesubsubsection\quad}
+
+% ─── Header / Footer ─────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{rpired}{\textbf{RPI ML in Bio Research}}}
+\rhead{\textcolor{darkblue}{Morphodynamics Study Guide}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+% ─── Custom boxes ────────────────────────────────────────────────────────────
+\tcbuselibrary{most}
+
+\newtcolorbox{definitionbox}[1][]{
+    colback=blue!5, colframe=darkblue, fonttitle=\bfseries,
+    title=Definition, #1
+}
+
+\newtcolorbox{keybox}[1][]{
+    colback=rpired!5, colframe=rpired, fonttitle=\bfseries,
+    title=Key Concept, #1
+}
+
+\newtcolorbox{intuitionbox}[1][]{
+    colback=biogreen!5, colframe=biogreen, fonttitle=\bfseries,
+    title=Intuition, #1
+}
+
+\newtcolorbox{mathbox}[1][]{
+    colback=lavender!8, colframe=lavender, fonttitle=\bfseries,
+    title=Math, #1
+}
+
+\newtcolorbox{biobox}[1][]{
+    colback=biogreen!8, colframe=biogreen!70!black, fonttitle=\bfseries,
+    title=Biology Connection, #1
+}
+
+\newtcolorbox{warnbox}[1][]{
+    colback=warnorange!8, colframe=warnorange, fonttitle=\bfseries,
+    title=Watch Out, #1
+}
+
+\newtcolorbox{checklistbox}[1][]{
+    colback=lightgray, colframe=darkblue!60, fonttitle=\bfseries,
+    title=Checklist, #1
+}
+
+% ─── Theorem environments ────────────────────────────────────────────────────
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% ─── Document ────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Title Page ───────────────────────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries\color{rpired} Morphodynamics \& Machine Learning\\[0.4em]}
+{\Large\bfseries\color{darkblue} A Research Preparation Study Guide\\[0.2em]}
+{\large RPI --- Computational Biology Research Group\\[2cm]}
+
+\begin{tcolorbox}[colback=rpired!8, colframe=rpired, width=0.85\textwidth]
+\centering\large
+\textbf{Who this guide is for:} A CS student with multivariable calculus and
+standard CS coursework, preparing to contribute to an ML-in-biology research group
+focused on \emph{morphodynamics} using machine learning and diffusion models.
+\end{tcolorbox}
+
+\vspace{1.5cm}
+{\large\bfseries Topics Covered}\\[0.5em]
+\begin{tabular}{ll}
+\textcolor{rpired}{$\blacktriangleright$} & Part I: Mathematical Foundations \\
+\textcolor{rpired}{$\blacktriangleright$} & Part II: Core Machine Learning \\
+\textcolor{rpired}{$\blacktriangleright$} & Part III: Deep Learning Architectures \\
+\textcolor{rpired}{$\blacktriangleright$} & Part IV: Diffusion Models \\
+\textcolor{rpired}{$\blacktriangleright$} & Part V: Morphodynamics \& Biology \\
+\textcolor{rpired}{$\blacktriangleright$} & Part VI: ML for Biological Imaging \\
+\textcolor{rpired}{$\blacktriangleright$} & Part VII: Research Skills \& Tools \\
+\end{tabular}
+
+\vfill
+{\small Last updated: 2025 --- Compiled for RPI ML Bio Research Onboarding}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{How to Use This Guide}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+This guide is structured to take you from concepts you already know (multivariable calculus) 
+through the mathematical machinery of modern machine learning, and then specifically into the 
+biology-focused techniques you will encounter in morphodynamics research.
+
+\begin{checklistbox}[title=Recommended Reading Order]
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Part I: Skim quickly, fill gaps in probability and linear algebra
+  \item[$\square$] Part II: Study carefully --- core ML you will use daily
+  \item[$\square$] Part III: Focus on CNNs and attention mechanisms (most relevant)
+  \item[$\square$] Part IV: \textbf{Read slowly} --- diffusion models are your primary tool
+  \item[$\square$] Part V: Read with curiosity --- this is the biology you are modeling
+  \item[$\square$] Part VI: Study in parallel with Parts IV--V
+  \item[$\square$] Part VII: Reference as needed
+\end{itemize}
+\end{checklistbox}
+
+\begin{intuitionbox}[title=The Big Picture]
+You are learning to build computational models that watch cells \emph{change shape and move} 
+over time and extract meaningful biological information from those observations.
+The pipeline is roughly:
+\[
+\underbrace{\text{Microscopy Images}}_{\text{raw data}} \;\longrightarrow\;
+\underbrace{\text{ML Models}}_{\text{your work}} \;\longrightarrow\;
+\underbrace{\text{Biological Insight}}_{\text{the goal}}
+\]
+Diffusion models play a special role: they can \emph{generate} realistic cell images, 
+\emph{denoise} noisy microscopy data, and \emph{learn the distribution} of cell shapes.
+\end{intuitionbox}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Mathematical Foundations}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Linear Algebra Review}
+
+You likely know most of this from your CS coursework, but these specific concepts appear 
+constantly in ML for biology.
+
+\subsubsection{Vectors, Matrices, and Tensors}
+
+\begin{definitionbox}[title=Tensor]
+A \textbf{tensor} is a generalization of vectors (rank 1) and matrices (rank 2) to 
+arbitrary rank $n$. A grayscale image is a rank-2 tensor; an RGB image is rank 3 
+($H \times W \times 3$); a video is rank 4 ($T \times H \times W \times C$).
+\end{definitionbox}
+
+Key operations you must be fluent in:
+\begin{itemize}
+  \item \textbf{Matrix multiplication:} $(AB)_{ij} = \sum_k A_{ik} B_{kj}$
+  \item \textbf{Hadamard (element-wise) product:} $(A \odot B)_{ij} = A_{ij} B_{ij}$
+  \item \textbf{Outer product:} $\mathbf{u} \otimes \mathbf{v} = \mathbf{u}\mathbf{v}^\top \in \mathbb{R}^{m \times n}$
+  \item \textbf{Trace:} $\text{tr}(A) = \sum_i A_{ii}$ (sum of eigenvalues)
+\end{itemize}
+
+\subsubsection{Eigendecomposition and SVD}
+
+\begin{mathbox}[title=Eigendecomposition]
+For a symmetric matrix $A \in \mathbb{R}^{n \times n}$:
+\[
+A = Q \Lambda Q^\top
+\]
+where $Q$ is orthogonal (columns are eigenvectors) and $\Lambda = \text{diag}(\lambda_1, \ldots, \lambda_n)$.
+\end{mathbox}
+
+\begin{mathbox}[title=Singular Value Decomposition (SVD)]
+For any matrix $X \in \mathbb{R}^{m \times n}$:
+\[
+X = U \Sigma V^\top
+\]
+where $U \in \mathbb{R}^{m \times m}$, $V \in \mathbb{R}^{n \times n}$ are orthogonal and 
+$\Sigma$ is diagonal with non-negative entries (singular values).
+\end{mathbox}
+
+\begin{biobox}[title=Why SVD Matters in Bio]
+PCA (Principal Component Analysis), used to reduce the dimensionality of cell shape data, 
+is literally SVD applied to a centered data matrix. When researchers say ``we project cell 
+shapes onto the first $k$ principal components,'' they mean taking the top-$k$ columns of $V$.
+\end{biobox}
+
+\subsection{Probability and Statistics}
+
+This section fills in whatever gaps exist from your calc-focused ML course.
+
+\subsubsection{Probability Distributions}
+
+\begin{definitionbox}[title=Key Distributions]
+\begin{itemize}
+  \item \textbf{Gaussian:} $\mathcal{N}(\mu, \sigma^2)$, pdf: $p(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$
+  \item \textbf{Multivariate Gaussian:} $\mathcal{N}(\boldsymbol{\mu}, \Sigma)$, pdf:
+  $p(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}|\Sigma|^{1/2}} \exp\!\left(-\tfrac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^\top \Sigma^{-1} (\mathbf{x}-\boldsymbol{\mu})\right)$
+  \item \textbf{Bernoulli:} $p(x=1) = p$, used for binary classification outputs
+  \item \textbf{Categorical:} generalization of Bernoulli to $K$ classes
+\end{itemize}
+\end{definitionbox}
+
+\subsubsection{Key Concepts}
+
+\begin{definitionbox}[title=Kullback--Leibler Divergence]
+The KL divergence measures how different distribution $Q$ is from reference $P$:
+\[
+D_{\mathrm{KL}}(P \| Q) = \int p(x) \log \frac{p(x)}{q(x)} \, dx
+\]
+Note: $D_{\mathrm{KL}} \geq 0$ and $D_{\mathrm{KL}}(P \| Q) \neq D_{\mathrm{KL}}(Q \| P)$.
+\end{definitionbox}
+
+\begin{warnbox}[title=KL is not symmetric!]
+The direction of KL divergence matters. In variational inference and diffusion models,
+you will see both $D_{\mathrm{KL}}(q \| p)$ and $D_{\mathrm{KL}}(p \| q)$ with very 
+different implications.
+\end{warnbox}
+
+\begin{definitionbox}[title=Bayes' Theorem]
+\[
+p(\theta | \mathbf{x}) = \frac{p(\mathbf{x} | \theta)\, p(\theta)}{p(\mathbf{x})}
+\]
+\textbf{Posterior} $\propto$ \textbf{Likelihood} $\times$ \textbf{Prior}.
+In generative modeling: $\theta$ is latent variable $\mathbf{z}$, $\mathbf{x}$ is observed data.
+\end{definitionbox}
+
+\subsubsection{Expectation and Variance}
+
+\[
+\mathbb{E}[f(X)] = \int f(x)\, p(x)\, dx, \qquad
+\text{Var}[X] = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2
+\]
+
+\textbf{Monte Carlo estimator:} $\mathbb{E}[f(X)] \approx \frac{1}{N}\sum_{i=1}^N f(x_i)$ 
+where $x_i \sim p(x)$. This is used everywhere in generative models.
+
+\subsection{Calculus Reminders Specific to ML}
+
+Since you have multivariable calculus, these should be familiar. Focus on the ML framing.
+
+\subsubsection{Gradient and Jacobian}
+
+For $f: \mathbb{R}^n \to \mathbb{R}$, the gradient is:
+\[
+\nabla_{\mathbf{x}} f = \left[\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n}\right]^\top
+\]
+
+For $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$, the Jacobian is:
+\[
+J_{ij} = \frac{\partial f_i}{\partial x_j}, \qquad J \in \mathbb{R}^{m \times n}
+\]
+
+\subsubsection{Chain Rule (The Foundation of Backpropagation)}
+
+\begin{mathbox}[title=Chain Rule for Neural Nets]
+For a composition $\mathbf{z} = f(g(\mathbf{x}))$:
+\[
+\frac{\partial \mathbf{z}}{\partial \mathbf{x}} = \frac{\partial \mathbf{z}}{\partial \mathbf{y}} \cdot \frac{\partial \mathbf{y}}{\partial \mathbf{x}}
+\]
+In neural networks with layers $\mathbf{h}^{(1)}, \mathbf{h}^{(2)}, \ldots$:
+\[
+\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(1)}} = \frac{\partial \mathcal{L}}{\partial \mathbf{h}^{(L)}} \cdot \frac{\partial \mathbf{h}^{(L)}}{\partial \mathbf{h}^{(L-1)}} \cdots \frac{\partial \mathbf{h}^{(2)}}{\partial \mathbf{h}^{(1)}} \cdot \frac{\partial \mathbf{h}^{(1)}}{\partial \mathbf{W}^{(1)}}
+\]
+\end{mathbox}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part II: Core Machine Learning}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{The ML Framework}
+
+\begin{keybox}[title=The Machine Learning Problem]
+Given: dataset $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^N$\\
+Find: function $f_\theta(\mathbf{x})$ that generalizes beyond the training set\\
+Approach: minimize a \textbf{loss function} $\mathcal{L}(\theta)$ using \textbf{gradient descent}
+\end{keybox}
+
+\subsection{Gradient Descent and Optimization}
+
+\begin{definitionbox}[title=Gradient Descent Update Rule]
+\[
+\theta_{t+1} = \theta_t - \eta \nabla_\theta \mathcal{L}(\theta_t)
+\]
+where $\eta > 0$ is the \textbf{learning rate}.
+\end{definitionbox}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Variant} & \textbf{Batch Size} & \textbf{Use Case} \\
+\midrule
+Batch GD & Full dataset & Rare (too slow for large data) \\
+Stochastic GD (SGD) & 1 sample & Fast updates, noisy \\
+Mini-batch GD & 32--512 samples & Standard in deep learning \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Adam Optimizer}
+
+The optimizer you will almost always use in practice:
+
+\[
+m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t \quad \text{(1st moment / momentum)}
+\]
+\[
+v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2 \quad \text{(2nd moment / adaptive learning rate)}
+\]
+\[
+\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t
+\]
+
+Typical defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$.
+
+\subsection{Loss Functions}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Loss} & \textbf{Formula} & \textbf{Task} \\
+\midrule
+MSE & $\frac{1}{N}\sum_i (y_i - \hat{y}_i)^2$ & Regression, image reconstruction \\
+BCE & $-\frac{1}{N}\sum_i [y_i \log \hat{y}_i + (1-y_i)\log(1-\hat{y}_i)]$ & Binary classification \\
+Cross-entropy & $-\frac{1}{N}\sum_i \log p_\theta(y_i | \mathbf{x}_i)$ & Multi-class classification \\
+ELBO & $\mathbb{E}_q[\log p_\theta(\mathbf{x}|\mathbf{z})] - D_{\mathrm{KL}}(q_\phi(\mathbf{z}|\mathbf{x}) \| p(\mathbf{z}))$ & VAEs, generative models \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Regularization and Overfitting}
+
+\begin{keybox}[title=The Bias-Variance Tradeoff]
+\textbf{Underfitting (high bias):} model too simple, cannot capture patterns\\
+\textbf{Overfitting (high variance):} model memorizes training data, fails on new data
+\end{keybox}
+
+Common remedies:
+\begin{itemize}
+  \item \textbf{L2 regularization (weight decay):} add $\frac{\lambda}{2}\|\theta\|_2^2$ to loss
+  \item \textbf{Dropout:} randomly zero out neurons during training with probability $p$
+  \item \textbf{Data augmentation:} artificially expand dataset (flips, rotations, noise)
+  \item \textbf{Early stopping:} halt training when validation loss stops improving
+  \item \textbf{Batch normalization:} normalize activations within each mini-batch
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+For biological segmentation tasks (very common in your research):
+\begin{itemize}
+  \item \textbf{IoU (Intersection over Union):} $\text{IoU} = \frac{|A \cap B|}{|A \cup B|}$
+  \item \textbf{Dice coefficient:} $\text{Dice} = \frac{2|A \cap B|}{|A| + |B|}$
+  \item \textbf{FID (Fréchet Inception Distance):} measures quality of generated images
+\end{itemize}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part III: Deep Learning Architectures}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Feedforward Neural Networks}
+
+A neural network with $L$ layers computes:
+\[
+\mathbf{h}^{(l)} = \sigma\!\left(W^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}\right), \quad l = 1, \ldots, L
+\]
+where $\sigma$ is an \textbf{activation function}.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Activation} & \textbf{Formula} & \textbf{Notes} \\
+\midrule
+ReLU & $\max(0, x)$ & Default for hidden layers \\
+GELU & $x \cdot \Phi(x)$ & Used in transformers \\
+Sigmoid & $\frac{1}{1+e^{-x}}$ & Output layer for probabilities \\
+Tanh & $\frac{e^x - e^{-x}}{e^x + e^{-x}}$ & RNNs, some outputs \\
+Softmax & $\frac{e^{x_i}}{\sum_j e^{x_j}}$ & Multi-class output \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Convolutional Neural Networks (CNNs)}
+
+CNNs are the standard architecture for image analysis --- you will use these constantly 
+for cell imaging.
+
+\subsubsection{Convolution Operation}
+
+\begin{definitionbox}[title=2D Convolution]
+For input feature map $X \in \mathbb{R}^{H \times W \times C_{in}}$ and filter 
+$K \in \mathbb{R}^{k \times k \times C_{in} \times C_{out}}$:
+\[
+(X * K)[i, j, c] = \sum_{m=0}^{k-1} \sum_{n=0}^{k-1} \sum_{c'=0}^{C_{in}-1} X[i+m, j+n, c'] \cdot K[m, n, c', c]
+\]
+\end{definitionbox}
+
+Key hyperparameters:
+\begin{itemize}
+  \item \textbf{Kernel size} $k$: typical values 3, 5, 7
+  \item \textbf{Stride} $s$: step size of filter movement
+  \item \textbf{Padding} $p$: zeros added to border to control output size
+  \item Output size: $H_{out} = \lfloor (H - k + 2p)/s \rfloor + 1$
+\end{itemize}
+
+\subsubsection{U-Net: The Architecture of Choice for Biological Segmentation}
+
+\begin{keybox}[title=U-Net]
+U-Net is a CNN architecture designed specifically for \textbf{biomedical image segmentation}. 
+It has an encoder--decoder structure with skip connections:
+\begin{itemize}
+  \item \textbf{Encoder (contracting path):} repeated convolutions + max-pooling --- 
+    captures \emph{what} is present (semantics)
+  \item \textbf{Decoder (expanding path):} transposed convolutions to recover spatial 
+    resolution --- captures \emph{where} it is (localization)
+  \item \textbf{Skip connections:} concatenate encoder features to decoder at each level, 
+    preserving fine-grained spatial detail
+\end{itemize}
+\end{keybox}
+
+\begin{biobox}[title=Why U-Net is Ubiquitous in Bio]
+U-Net was created for electron microscopy cell segmentation and has become the 
+gold standard for: cell segmentation, nucleus detection, membrane labeling, 
+and --- critically for you --- forming the \textbf{backbone of many biological diffusion models}.
+\end{biobox}
+
+\subsection{Recurrent Architectures for Time Series}
+
+Morphodynamics involves \textbf{temporal sequences} of cell shapes. You may encounter:
+
+\begin{definitionbox}[title=LSTM (Long Short-Term Memory)]
+An LSTM cell maintains a cell state $\mathbf{c}_t$ and hidden state $\mathbf{h}_t$ with 
+learned \textbf{gates} controlling information flow:
+\[
+\mathbf{f}_t = \sigma(W_f [\mathbf{h}_{t-1}, \mathbf{x}_t] + b_f) \quad \text{(forget gate)}
+\]
+\[
+\mathbf{i}_t = \sigma(W_i [\mathbf{h}_{t-1}, \mathbf{x}_t] + b_i) \quad \text{(input gate)}
+\]
+\[
+\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \tanh(W_c [\mathbf{h}_{t-1}, \mathbf{x}_t] + b_c)
+\]
+\end{definitionbox}
+
+\subsection{Transformers and Attention}
+
+Modern diffusion models use transformer blocks. The attention mechanism is central.
+
+\begin{definitionbox}[title=Scaled Dot-Product Attention]
+Given queries $Q$, keys $K$, values $V \in \mathbb{R}^{n \times d}$:
+\[
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
+\]
+The scaling $1/\sqrt{d_k}$ prevents vanishing gradients in softmax.
+\end{definitionbox}
+
+\begin{intuitionbox}[title=What Attention Does]
+Each position in the sequence ``queries'' all other positions to decide how much to 
+``attend'' to them. In a cell image sequence, attention can learn that frame $t$ should 
+pay most attention to the cell boundary features from frames $t-1$ and $t+1$.
+\end{intuitionbox}
+
+\subsubsection{Vision Transformer (ViT)}
+
+ViTs split an image into $16 \times 16$ patches, embed each patch as a token, 
+and apply transformer self-attention. Many modern biological image models use ViT backbones.
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part IV: Generative Models and Diffusion}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+This is the heart of your research. Read carefully.
+
+\subsection{Why Generative Models for Biology?}
+
+\begin{biobox}[title=Motivation]
+Biological microscopy data is:
+\begin{itemize}
+  \item \textbf{Scarce and expensive} to acquire
+  \item \textbf{Noisy} (shot noise, out-of-focus blur, photobleaching)
+  \item \textbf{High-dimensional} (3D+time volumes)
+\end{itemize}
+Generative models let us: augment sparse datasets, denoise images, simulate realistic 
+cell behavior, and learn the underlying \emph{distribution} of cell morphologies.
+\end{biobox}
+
+\subsection{Variational Autoencoders (VAEs)}
+
+Before diffusion models, VAEs were the dominant generative approach.
+
+\subsubsection{Architecture}
+
+\begin{itemize}
+  \item \textbf{Encoder} $q_\phi(\mathbf{z}|\mathbf{x})$: maps data to a distribution over latent space
+  \item \textbf{Decoder} $p_\theta(\mathbf{x}|\mathbf{z})$: maps latent vectors back to data
+  \item \textbf{Prior} $p(\mathbf{z}) = \mathcal{N}(\mathbf{0}, I)$: regularizes the latent space
+\end{itemize}
+
+\subsubsection{The ELBO (Evidence Lower BOund)}
+
+\begin{mathbox}[title=VAE Objective]
+We want to maximize $\log p(\mathbf{x})$. Since this is intractable, we maximize a lower bound:
+\[
+\mathcal{L}_{\text{ELBO}} = \underbrace{\mathbb{E}_{q_\phi(\mathbf{z}|\mathbf{x})}[\log p_\theta(\mathbf{x}|\mathbf{z})]}_{\text{reconstruction}} - \underbrace{D_{\mathrm{KL}}\!\left(q_\phi(\mathbf{z}|\mathbf{x}) \| p(\mathbf{z})\right)}_{\text{regularization}}
+\]
+The reconstruction term encourages accurate decoding; the KL term encourages the 
+posterior to stay close to the prior.
+\end{mathbox}
+
+\subsubsection{Reparameterization Trick}
+
+To backpropagate through sampling $\mathbf{z} \sim q_\phi(\mathbf{z}|\mathbf{x})$:
+\[
+\mathbf{z} = \boldsymbol{\mu}_\phi(\mathbf{x}) + \boldsymbol{\sigma}_\phi(\mathbf{x}) \odot \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, I)
+\]
+This moves the randomness outside the computation graph, allowing gradients to flow.
+
+\subsection{Diffusion Models}
+
+\begin{keybox}[title=Central Idea of Diffusion Models]
+Train a model to \textbf{reverse a gradual noising process}.\\
+Forward: destroy data by adding Gaussian noise step by step.\\
+Reverse: learn to undo each step, eventually generating data from pure noise.
+\end{keybox}
+
+\subsubsection{Forward (Noising) Process}
+
+Define a sequence of increasingly noisy versions of data $\mathbf{x}_0$:
+\[
+q(\mathbf{x}_t | \mathbf{x}_{t-1}) = \mathcal{N}\!\left(\mathbf{x}_t;\, \sqrt{1-\beta_t}\,\mathbf{x}_{t-1},\, \beta_t I\right)
+\]
+where $\beta_1, \ldots, \beta_T$ is a \textbf{noise schedule} (small positive values).
+
+Using the \textbf{reparameterization trick}, we can sample $\mathbf{x}_t$ at any timestep $t$ 
+directly from $\mathbf{x}_0$:
+\[
+q(\mathbf{x}_t | \mathbf{x}_0) = \mathcal{N}\!\left(\mathbf{x}_t;\, \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0,\, (1-\bar{\alpha}_t) I\right)
+\]
+\[
+\text{where } \alpha_t = 1 - \beta_t, \quad \bar{\alpha}_t = \prod_{s=1}^{t} \alpha_s
+\]
+
+As $t \to T$, $\bar{\alpha}_t \to 0$ and $\mathbf{x}_T \approx \mathcal{N}(\mathbf{0}, I)$.
+
+\subsubsection{Reverse Process}
+
+The reverse process $p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t)$ is also Gaussian (for small $\beta_t$):
+\[
+p_\theta(\mathbf{x}_{t-1} | \mathbf{x}_t) = \mathcal{N}\!\left(\mathbf{x}_{t-1};\, \boldsymbol{\mu}_\theta(\mathbf{x}_t, t),\, \Sigma_\theta(\mathbf{x}_t, t)\right)
+\]
+
+We parameterize $\boldsymbol{\mu}_\theta$ via a \textbf{noise prediction network} $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$:
+\[
+\boldsymbol{\mu}_\theta(\mathbf{x}_t, t) = \frac{1}{\sqrt{\alpha_t}}\!\left(\mathbf{x}_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}}\,\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)\right)
+\]
+
+\subsubsection{Training Objective (DDPM)}
+
+\begin{mathbox}[title=Denoising Diffusion Probabilistic Model (DDPM) Loss]
+\[
+\mathcal{L}_{\text{simple}} = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\epsilon}}\!\left[\left\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_\theta\!\left(\sqrt{\bar{\alpha}_t}\,\mathbf{x}_0 + \sqrt{1-\bar{\alpha}_t}\,\boldsymbol{\epsilon},\; t\right)\right\|^2\right]
+\]
+\textbf{In plain English:} add noise $\boldsymbol{\epsilon}$ to a real image, ask the network to 
+predict that noise, penalize the error.
+\end{mathbox}
+
+\subsubsection{Sampling (Generation)}
+
+To generate a new image, start from $\mathbf{x}_T \sim \mathcal{N}(\mathbf{0}, I)$ and iterate:
+\[
+\mathbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\!\left(\mathbf{x}_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}}\,\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)\right) + \sqrt{\beta_t}\,\mathbf{z}, \quad \mathbf{z} \sim \mathcal{N}(\mathbf{0}, I)
+\]
+
+\subsubsection{Network Architecture: The U-Net Noise Predictor}
+
+The noise prediction network $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$ is typically a U-Net 
+with \textbf{time conditioning}. The timestep $t$ is encoded as a sinusoidal embedding 
+and injected into each U-Net block via addition or cross-attention.
+
+\subsection{Score-Based Generative Models}
+
+A closely related perspective (often used interchangeably in papers):
+
+\begin{definitionbox}[title=Score Function]
+The \textbf{score} of a distribution $p(\mathbf{x})$ is:
+\[
+\mathbf{s}(\mathbf{x}) = \nabla_{\mathbf{x}} \log p(\mathbf{x})
+\]
+A \textbf{score network} $\mathbf{s}_\theta(\mathbf{x}, t)$ learns to approximate this gradient.
+Sampling uses \textbf{Langevin dynamics}:
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k + \frac{\epsilon}{2} \mathbf{s}_\theta(\mathbf{x}_k) + \sqrt{\epsilon}\,\mathbf{z}_k
+\]
+\end{definitionbox}
+
+\begin{intuitionbox}[title=Score = ``Which Direction to Denoise'']
+The score $\nabla_\mathbf{x} \log p(\mathbf{x})$ points toward regions of higher probability density.
+If you start from noise and follow the score gradient (plus some noise), you walk toward 
+realistic images. This is exactly what diffusion model sampling does.
+\end{intuitionbox}
+
+\subsection{Latent Diffusion Models (Stable Diffusion Architecture)}
+
+Running diffusion in pixel space is computationally expensive at high resolution. 
+\textbf{Latent diffusion models} (LDMs) run the diffusion process in a compressed 
+latent space:
+
+\[
+\mathbf{z} = \mathcal{E}(\mathbf{x}), \quad \hat{\mathbf{z}}_0 \sim \text{Diffusion}(\mathbf{z}), \quad \hat{\mathbf{x}} = \mathcal{D}(\hat{\mathbf{z}}_0)
+\]
+
+where $\mathcal{E}$ is a pre-trained VAE encoder and $\mathcal{D}$ is the decoder.
+
+\begin{biobox}[title=Latent Diffusion in Biological Imaging]
+For high-resolution 3D cell volumes, latent diffusion is often necessary. 
+The encoder compresses a 3D microscopy volume to a small latent code, 
+diffusion generates or perturbs the latent, and the decoder reconstructs the volume.
+\end{biobox}
+
+\subsection{Conditional Diffusion Models}
+
+Most applications in biology use \textbf{conditioned} generation:
+
+\begin{itemize}
+  \item \textbf{Classifier-free guidance (CFG):} train with and without conditioning signal $c$; 
+    at sampling time, extrapolate:
+    \[
+    \tilde{\boldsymbol{\epsilon}}_\theta(\mathbf{x}_t, c) = (1+w)\,\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, c) - w\,\boldsymbol{\epsilon}_\theta(\mathbf{x}_t)
+    \]
+    Higher $w$ = stronger adherence to condition.
+  \item \textbf{Inpainting:} condition on a partially observed image (mask known pixels, 
+    generate the rest) --- used for cell boundary completion.
+  \item \textbf{Image-to-image:} condition generation on an existing image 
+    (e.g., brightfield $\to$ fluorescent label prediction).
+\end{itemize}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part V: Morphodynamics and Cell Biology}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{definitionbox}[title=Morphodynamics]
+\textbf{Morphodynamics} is the quantitative study of how cell shape (\emph{morphology}) 
+changes over time (\emph{dynamics}). It integrates live-cell microscopy with computational 
+methods to understand the mechanical and biochemical drivers of cellular form.
+\end{definitionbox}
+
+\subsection{Key Biological Concepts}
+
+\subsubsection{Cell Shape and the Cytoskeleton}
+
+\begin{biobox}[title=What Drives Cell Shape?]
+Cell shape is determined by the \textbf{cytoskeleton} --- a dynamic scaffold of protein polymers:
+\begin{itemize}
+  \item \textbf{Actin filaments:} drive lamellipodia (flat, sheet-like protrusions) 
+    and filopodia (thin spikes). Critical for cell migration.
+  \item \textbf{Microtubules:} long hollow tubes; organize organelles and 
+    provide structural support.
+  \item \textbf{Intermediate filaments:} provide mechanical resilience.
+\end{itemize}
+Shape changes are driven by \textbf{polymerization/depolymerization} of these networks.
+\end{biobox}
+
+\subsubsection{Cell Migration}
+
+Cells migrate through a \textbf{protrusion--adhesion--retraction} cycle:
+\begin{enumerate}
+  \item Actin polymerizes at the leading edge $\Rightarrow$ protrusion
+  \item New adhesions form with the substrate
+  \item Rear adhesions disassemble and the rear retracts
+\end{enumerate}
+
+\begin{biobox}[title=Why This Matters for ML]
+Each step in the migration cycle produces characteristic \textbf{shape features} 
+that ML models can learn to recognize, classify, and predict. Morphodynamic analysis 
+asks: given a cell's shape trajectory, can we infer what signaling pathways are active?
+\end{biobox}
+
+\subsubsection{Key Morphological Features}
+
+When working with shape data, these measurements are commonly extracted:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Feature} & \textbf{Definition} & \textbf{Biological Meaning} \\
+\midrule
+Area & Total enclosed pixel count & Cell size \\
+Perimeter & Boundary length & Shape complexity \\
+Circularity & $\frac{4\pi \cdot \text{Area}}{\text{Perimeter}^2}$ & $1$ = circle, $<1$ = irregular \\
+Aspect ratio & Major axis / minor axis & Cell elongation \\
+Protrusion number & Count of boundary outgrowths & Migration activity \\
+Velocity & Displacement between frames & Migration speed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Shape Representation for ML}
+
+How you represent a cell shape matters enormously for which ML methods work.
+
+\subsubsection{Pixel Masks}
+
+Binary images where 1 = cell, 0 = background. Simple but high-dimensional 
+($H \times W$ per frame). \textbf{Used as input/output of segmentation models.}
+
+\subsubsection{Contour/Boundary Representation}
+
+Extract the cell boundary as an ordered set of $(x, y)$ points. Can be parameterized by:
+\[
+\mathbf{c}(s) = (x(s), y(s)), \quad s \in [0, 1]
+\]
+Often re-sampled to a fixed $N$ points for consistency.
+
+\subsubsection{Shape Modes (PCA-based)}
+
+\begin{definitionbox}[title=Statistical Shape Model]
+Given $M$ aligned cell outlines $\{\mathbf{c}_i\}$, compute the mean shape $\bar{\mathbf{c}}$ 
+and apply PCA. Each cell is then represented as:
+\[
+\mathbf{c} = \bar{\mathbf{c}} + \sum_{k=1}^{K} b_k \mathbf{e}_k
+\]
+where $\mathbf{e}_k$ are the principal shape modes and $b_k$ are the shape coefficients.
+These compact shape descriptors are often used as inputs to ML models.
+\end{definitionbox}
+
+\subsubsection{Signed Distance Functions (SDFs)}
+
+\begin{definitionbox}[title=SDF]
+For a shape $\Omega$ with boundary $\partial\Omega$:
+\[
+\phi(\mathbf{x}) = \begin{cases} -d(\mathbf{x}, \partial\Omega) & \text{if } \mathbf{x} \in \Omega \\ +d(\mathbf{x}, \partial\Omega) & \text{if } \mathbf{x} \notin \Omega \end{cases}
+\]
+SDFs are smooth, differentiable representations of shapes. They are used as 
+targets for diffusion models learning cell shape distributions.
+\end{definitionbox}
+
+\subsection{Live-Cell Microscopy}
+
+You will work with images from these modalities:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Modality} & \textbf{What You See} & \textbf{ML Challenge} \\
+\midrule
+Phase contrast & Cell outline (unlabeled) & No fluorescent signal, low contrast \\
+Fluorescence & Specific labeled structures & Photobleaching, phototoxicity \\
+Confocal & 3D optical sections & Large data volume \\
+Brightfield & Transmitted light & Very low contrast \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part VI: ML Methods for Morphodynamics}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Cell Segmentation}
+
+Before morphodynamic analysis, you must \textbf{segment} cells --- identify which pixels 
+belong to which cell.
+
+\begin{keybox}[title=Standard Segmentation Pipeline]
+\begin{enumerate}
+  \item Raw microscopy image
+  \item U-Net predicts cell probability map (or instance mask)
+  \item Post-processing: watershed algorithm, connected components
+  \item Output: labeled mask where each cell has a unique integer ID
+\end{enumerate}
+\end{keybox}
+
+\textbf{Cellpose} is the dominant deep learning tool for this task. It predicts gradient 
+flows that point toward each cell's center, enabling robust instance segmentation.
+
+\subsection{Cell Tracking}
+
+After segmentation, cells must be \textbf{linked across time frames}.
+
+\begin{definitionbox}[title=Tracking as Assignment]
+At each time step $t$, match detected cells $\{c_i^t\}$ to cells from $t-1$.
+This is formulated as a \textbf{minimum-cost bipartite matching} problem:
+\[
+\min_{\pi} \sum_i d(c_i^t, c_{\pi(i)}^{t-1})
+\]
+where $d$ is a distance metric (IoU, centroid distance, appearance features).
+\end{definitionbox}
+
+Modern approaches use \textbf{graph neural networks} or \textbf{transformers} to solve 
+tracking globally over multiple frames.
+
+\subsection{Diffusion Models for Morphodynamics}
+
+This is where your work will likely sit. Several directions:
+
+\subsubsection{Cell Shape Generation}
+
+Train a diffusion model on a dataset of segmentation masks or SDFs:
+\[
+p_\theta(\mathbf{x}_0) \approx p_{\text{data}}(\text{cell shape})
+\]
+Sample new realistic cell shapes. Useful for data augmentation or simulation.
+
+\subsubsection{Image-to-Image Translation}
+
+Condition a diffusion model to translate between microscopy modalities:
+\[
+p_\theta(\mathbf{x}_{\text{fluor}} | \mathbf{x}_{\text{phase}})
+\]
+e.g., predict what a fluorescently stained cell would look like from a brightfield image, 
+avoiding the need for (phototoxic) fluorescent labeling.
+
+\subsubsection{Temporal Prediction}
+
+Predict the next frame in a cell video given previous frames:
+\[
+p_\theta(\mathbf{x}_{t+1} | \mathbf{x}_{1:t})
+\]
+This allows simulation of cell behavior beyond the observed window.
+
+\subsubsection{Anomaly Detection via Reconstruction}
+
+Train a diffusion model on normal cell behavior; score unusual events by 
+how poorly the model can reconstruct them. Useful for detecting mitosis, apoptosis, etc.
+
+\subsection{Dimensionality Reduction for Shape Trajectories}
+
+Cell trajectories through shape space are high-dimensional time series. Useful methods:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Method} & \textbf{Type} & \textbf{When to Use} \\
+\midrule
+PCA & Linear & First pass, interpretable modes \\
+UMAP & Nonlinear & Visualization of shape manifolds \\
+t-SNE & Nonlinear & Cluster visualization \\
+VAE latent space & Learned & Continuous shape interpolation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Key Papers to Read}
+
+Start with these foundational works:
+
+\begin{enumerate}
+  \item \textbf{DDPM} (Ho et al., 2020) --- ``Denoising Diffusion Probabilistic Models'' --- 
+    the foundational diffusion model paper
+  \item \textbf{Score matching} (Song \& Ermon, 2019) --- ``Generative Modeling by Estimating 
+    Gradients of the Data Distribution''
+  \item \textbf{DDIM} (Song et al., 2020) --- Faster deterministic sampling
+  \item \textbf{U-Net} (Ronneberger et al., 2015) --- ``U-Net: Convolutional Networks for 
+    Biomedical Image Segmentation''
+  \item \textbf{Cellpose} (Stringer et al., 2021) --- Cell segmentation with gradient flows
+  \item \textbf{Latent Diffusion} (Rombach et al., 2022) --- High-resolution generation in 
+    latent space
+  \item Any recent papers from your specific research group's publication list
+\end{enumerate}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part VII: Research Tools and Practical Skills}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Python Stack for ML in Bio}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Library} & \textbf{Purpose} & \textbf{Learn First?} \\
+\midrule
+\texttt{PyTorch} & Deep learning, custom models & \textbf{Yes, essential} \\
+\texttt{NumPy} & Array math & \textbf{Yes, essential} \\
+\texttt{scikit-learn} & Classical ML, preprocessing & Yes \\
+\texttt{scikit-image} & Image processing & Yes \\
+\texttt{matplotlib} & Plotting & Yes \\
+\texttt{tifffile} & Read microscopy images & Yes (for bio work) \\
+\texttt{napari} & Interactive 3D cell image viewer & Useful \\
+\texttt{cellpose} & Cell segmentation & Useful \\
+\texttt{diffusers} (HuggingFace) & Pre-built diffusion pipelines & Very useful \\
+\texttt{wandb} & Experiment tracking & Recommended \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{PyTorch Fundamentals You Must Know}
+
+\begin{verbatim}
+import torch
+import torch.nn as nn
+
+# Tensors
+x = torch.randn(4, 3, 256, 256)   # batch x channels x H x W
+x = x.cuda()                        # move to GPU
+
+# Autograd
+x.requires_grad_(True)
+loss = (x**2).sum()
+loss.backward()                     # compute gradients
+print(x.grad)
+
+# Define a model
+class SimpleUNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Conv2d(1, 64, 3, padding=1), nn.ReLU(),
+            nn.MaxPool2d(2))
+        self.decoder = nn.Sequential(
+            nn.ConvTranspose2d(64, 1, 2, stride=2))
+    def forward(self, x):
+        return self.decoder(self.encoder(x))
+
+# Training loop skeleton
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
+for batch in dataloader:
+    optimizer.zero_grad()
+    loss = criterion(model(batch['image']), batch['target'])
+    loss.backward()
+    optimizer.step()
+\end{verbatim}
+
+\subsection{Experiment Management}
+
+\begin{itemize}
+  \item \textbf{Version control:} use Git for all code. Commit frequently.
+  \item \textbf{Experiment tracking:} Weights \& Biases (\texttt{wandb}) or MLflow 
+    to log losses, images, hyperparameters
+  \item \textbf{Reproducibility:} set random seeds (\texttt{torch.manual\_seed}), 
+    log all hyperparameters, save model checkpoints
+  \item \textbf{Cluster computing:} most bio-ML labs use SLURM. Learn to write 
+    basic job submission scripts.
+\end{itemize}
+
+\subsection{Reading Papers Efficiently}
+
+For each paper you encounter:
+\begin{enumerate}
+  \item Read the \textbf{abstract and conclusion} first (2 min)
+  \item Look at all \textbf{figures} and their captions (5 min)
+  \item Read \textbf{Methods} and \textbf{Results} sections
+  \item Read the math in the \textbf{methods} only after you understand the big picture
+  \item Check which papers they \textbf{cite} and \textbf{compare against}
+\end{enumerate}
+
+\subsection{Communication in a Research Group}
+
+\begin{itemize}
+  \item \textbf{Lab meetings:} prepare to give brief updates on your progress weekly
+  \item \textbf{Reproducibility:} if someone hands you a task, document everything 
+    so it could be redone by someone else
+  \item \textbf{Asking questions:} always try for 30 minutes before asking --- but do ask. 
+    Good mentors prefer questions to silent confusion.
+  \item \textbf{Literature:} keep a reading list; tools like Zotero or Notion work well
+\end{itemize}
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\section{Part VIII: Study Roadmap and Self-Assessment}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Recommended Learning Timeline (Before You Start)}
+
+\begin{center}
+\begin{tabular}{p{1.2cm} p{3.5cm} p{7.5cm}}
+\toprule
+\textbf{Week} & \textbf{Topic} & \textbf{Action Items} \\
+\midrule
+1 & ML Foundations & Review gradient descent, backprop; implement a small neural net from scratch in NumPy \\
+\addlinespace
+2 & CNNs \& U-Net & Implement a small U-Net in PyTorch; run inference on a sample cell image \\
+\addlinespace
+3 & VAEs & Implement a VAE on MNIST or a simple cell image dataset; visualize the latent space \\
+\addlinespace
+4 & DDPM & Read Ho et al. (2020); implement a tiny DDPM on a 2D toy distribution \\
+\addlinespace
+5 & Biology & Read a review on cell morphodynamics; learn to use Cellpose for segmentation \\
+\addlinespace
+6 & Integration & Run an existing bio-diffusion model on real data; read 2 papers from your group \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Self-Assessment Checklist}
+
+\begin{checklistbox}[title=Before Your First Research Meeting]
+\textbf{Math:}
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Can derive the ELBO from scratch
+  \item[$\square$] Understand what KL divergence measures
+  \item[$\square$] Comfortable with multivariate Gaussian distributions
+\end{itemize}
+\textbf{Core ML:}
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Can implement backpropagation by hand (at least conceptually)
+  \item[$\square$] Know the difference between batch norm and layer norm
+  \item[$\square$] Understand attention mechanism
+\end{itemize}
+\textbf{Diffusion Models:}
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Can explain the forward noising process
+  \item[$\square$] Can explain what $\boldsymbol{\epsilon}_\theta$ is trained to predict and why
+  \item[$\square$] Understand the reparameterization trick (both in VAEs and DDPM)
+  \item[$\square$] Know what classifier-free guidance does
+\end{itemize}
+\textbf{Biology:}
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Can explain what morphodynamics studies
+  \item[$\square$] Know what a cell's cytoskeleton does
+  \item[$\square$] Understand why cell segmentation is hard
+\end{itemize}
+\textbf{Tools:}
+\begin{itemize}[leftmargin=1.5em]
+  \item[$\square$] Comfortable writing and training a model in PyTorch
+  \item[$\square$] Can load and display a microscopy image in Python
+  \item[$\square$] Know how to use Git for your code
+\end{itemize}
+\end{checklistbox}
+
+\subsection{Glossary of Key Terms}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+DDPM & Denoising Diffusion Probabilistic Model \\
+DDIM & Denoising Diffusion Implicit Model (faster sampling) \\
+ELBO & Evidence Lower BOund (VAE training objective) \\
+CFG & Classifier-Free Guidance \\
+SDF & Signed Distance Function \\
+IoU & Intersection over Union (segmentation metric) \\
+VAE & Variational Autoencoder \\
+ViT & Vision Transformer \\
+SNR & Signal-to-Noise Ratio (important in microscopy) \\
+Morphodynamics & Quantitative study of cell shape changes over time \\
+Score function & $\nabla_\mathbf{x} \log p(\mathbf{x})$, gradient of log-density \\
+Lamellipodia & Flat, sheet-like cell protrusions driven by actin \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{center}
+\textcolor{rpired}{\rule{0.6\textwidth}{1pt}}\\[0.5em]
+{\large\bfseries Good luck with your research at RPI!}\\[0.3em]
+{\small The best way to learn this material is to \emph{implement} it.\\
+Build small toy versions of each model before reading the full papers.}\\[0.5em]
+\textcolor{rpired}{\rule{0.6\textwidth}{1pt}}
+\end{center}
+
+\end{document}
